@@ -9,6 +9,7 @@
 - Shows which network the public IP leaves through ("via") in the detailed layout, with split- and full-tunnel VPNs.
 - Refreshes about half a second after a network change; no polling.
 - Compact or detailed layout, optional IP next to the menu bar icon, launch at login, English and Spanish.
+- Option-click the menu bar icon for each network's MAC, router, subnet, DNS, link speed or Wi‑Fi channel and signal, and the VPN server; clicking a value copies it.
 
 ## Resource usage
 
