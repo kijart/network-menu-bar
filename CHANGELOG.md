@@ -1,5 +1,18 @@
 # Changelog
 
+## [0.5.0](https://github.com/kijart/network-menu-bar/compare/0.4.0...0.5.0) (2026-12-02)
+
+
+### Features
+
+* show copyable network details on Option-click ([907ee8e](https://github.com/kijart/network-menu-bar/commit/907ee8e3425cde9ef67cc47187ae95d4569ee115))
+* **site:** default the landing page to the light theme ([ced2018](https://github.com/kijart/network-menu-bar/commit/ced2018af5d853dc0a4cd71ddb5f9d79543a0bbd))
+
+
+### Bug Fixes
+
+* keep the Option-click details in step with the menu rows ([f205367](https://github.com/kijart/network-menu-bar/commit/f205367734ab75cdebe6b1e6642f568e4dca5818))
+
 ## [0.4.0](https://github.com/kijart/network-menu-bar/compare/0.3.1...0.4.0) (2026-11-15)
 
 
