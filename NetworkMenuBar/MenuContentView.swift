@@ -16,9 +16,14 @@ struct MenuContentView: View {
         }
         .onAppear {
             isExtended = NSEvent.modifierFlags.contains(.option)
-            details = [:]
             opening += 1
             monitor.reloadInterfaces()
+        }
+        // The panel grows with its content while opening but keeps its height when the content
+        // shrinks then, so the extended view is dropped while the panel is hidden.
+        .onDisappear {
+            isExtended = false
+            details = [:]
         }
         .task(id: DetailsRequest(opening: opening, names: monitor.interfaces.map(\.bsdName))) { await loadDetails() }
     }
