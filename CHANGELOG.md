@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.5.1](https://github.com/kijart/network-menu-bar/compare/0.5.0...0.5.1) (2026-12-02)
+
+
+### Bug Fixes
+
+* restore the menu height after an Option-click opening ([41b9b12](https://github.com/kijart/network-menu-bar/commit/41b9b1287b77d4b91c209dc435602c7f13e2d47c))
+
 ## [0.5.0](https://github.com/kijart/network-menu-bar/compare/0.4.0...0.5.0) (2026-12-02)
 
 
