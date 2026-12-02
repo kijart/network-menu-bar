@@ -20,7 +20,7 @@ struct MenuContentView: View {
             opening += 1
             monitor.reloadInterfaces()
         }
-        .task(id: opening) { await loadDetails() }
+        .task(id: DetailsRequest(opening: opening, names: monitor.interfaces.map(\.bsdName))) { await loadDetails() }
     }
 
     private var content: some View {
@@ -92,10 +92,19 @@ struct MenuContentView: View {
         }
     }
 
+    /// Reloads the details on every opening and whenever the rows change while the menu is open.
+    private struct DetailsRequest: Equatable {
+        let opening: Int
+        let names: [String]
+    }
+
     private func loadDetails() async {
         guard isExtended else { return }
         let names = monitor.interfaces.map(\.bsdName)
-        details = await Task.detached { InterfaceDetailsReader().read(bsdNames: names) }.value
+        let result = await Task.detached { InterfaceDetailsReader().read(bsdNames: names) }.value
+        // A newer opening or interface list restarted the task, and its own read takes over.
+        guard !Task.isCancelled else { return }
+        details = result
     }
 
     private var isLoading: Bool {
