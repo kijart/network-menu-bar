@@ -1,8 +1,7 @@
 const root = document.documentElement;
 const button = document.querySelector(".o-header__theme");
-const system = window.matchMedia("(prefers-color-scheme: dark)");
 
-const current = () => root.dataset.theme ?? (system.matches ? "dark" : "light");
+const current = () => root.dataset.theme ?? "light";
 
 const render = () => {
   const dark = current() === "dark";
@@ -14,7 +13,6 @@ const render = () => {
 
 button.hidden = false;
 render();
-system.addEventListener("change", render);
 button.addEventListener("click", () => {
   root.dataset.theme = current() === "dark" ? "light" : "dark";
   try {

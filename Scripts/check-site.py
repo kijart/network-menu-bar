@@ -153,8 +153,8 @@ check(metas.get("og:url") == CANONICAL, "og:url is the canonical URL")
 og_image = metas.get("og:image", "")
 check(og_image.startswith(CANONICAL) and (SITE / og_image[len(CANONICAL):]).exists(), "og:image is absolute and exists")
 check(metas.get("twitter:card") == "summary_large_image", "twitter:card is summary_large_image")
-themes = [a.get("media", "") for _, a, _ in page.all("meta") if a.get("name") == "theme-color"]
-check(len(themes) == 2 and any("light" in m for m in themes) and any("dark" in m for m in themes), "theme-color for light and dark")
+themes = [a for _, a, _ in page.all("meta") if a.get("name") == "theme-color"]
+check(len(themes) == 1 and themes[0].get("content") == "#ffffff" and "media" not in themes[0], "theme-color defaults to light")
 
 ld = re.findall(r'<script type="application/ld\+json">(.*?)</script>', index.read_text(), re.S)
 check(len(ld) == 1, "one JSON-LD block")
@@ -198,7 +198,7 @@ tokens_css = css_files.get("css/tokens.css", "")
 dark = {name: value for name, value in re.findall(r"(--color-[a-z-]+):\s*light-dark\([^,]+,\s*([^)]+)\)", tokens_css)}
 check(dark, "color tokens use light-dark()")
 check(dark.get("--color-band-bg") not in (dark.get("--color-bg"), dark.get("--color-tint")), "the dark privacy band differs from the page and the spotlight")
-check('[data-theme="dark"]' in tokens_css and '[data-theme="light"]' in tokens_css, "tokens follow a manual theme choice")
+check("color-scheme: light;" in tokens_css and '[data-theme="dark"]' in tokens_css, "tokens default to light and follow a manual dark choice")
 theme_buttons = [a for _, a, _ in page.all("button", "o-header__theme")]
 check(theme_buttons and "hidden" in theme_buttons[0] and theme_buttons[0].get("aria-label"), "the theme button is labelled and hidden until JS enables it")
 readme = (SITE.parent / "README.md").read_text()
