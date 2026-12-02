@@ -34,6 +34,7 @@
 - **Knows where the traffic goes** — the detailed layout shows which network the public IP exits through, with split‑ and full‑tunnel VPNs alike.
 - **Updates itself** — refreshes about half a second after a cable is plugged in, the Wi‑Fi changes or a VPN connects. No polling.
 - **Compact or detailed** — pick the layout, hide the network icons, and optionally show the public or private IP next to the menu bar icon.
+- **Extended view** — Option-click the menu bar icon to see each network's MAC, router, subnet, DNS, link speed or Wi‑Fi channel and signal, and the VPN server; click any value to copy it.
 - **Native and lightweight** — SwiftUI, no dependencies, no Dock icon, [0 % CPU when nothing changes](#resource-usage). Launches at login once installed in the Applications folder.
 - **English and Spanish.**
 

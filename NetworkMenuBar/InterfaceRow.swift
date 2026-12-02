@@ -5,6 +5,8 @@ struct InterfaceRow: View {
     let interface: NetworkInterfaceInfo
     let title: String
     let layout: MenuLayout
+    /// Shows the subtitle whatever the layout, for the extended view.
+    var showsDetail = false
     @AppStorage(SettingsKey.showNetworkIcons) private var showNetworkIcons = true
     @State private var copied = false
 
@@ -26,7 +28,7 @@ struct InterfaceRow: View {
                         .foregroundStyle(interface.isActive ? .primary : .secondary)
                         .lineLimit(2)
                         .fixedSize(horizontal: false, vertical: true)
-                    if layout == .detailed {
+                    if layout == .detailed || showsDetail {
                         Text(interface.detail)
                             .font(.caption)
                             .foregroundStyle(.secondary)
@@ -51,7 +53,7 @@ struct InterfaceRow: View {
     }
 
     private var tooltip: String {
-        layout == .detailed ? "\(title)\n\(interface.detail)" : title
+        layout == .detailed || showsDetail ? "\(title)\n\(interface.detail)" : title
     }
 
     private func copy() {

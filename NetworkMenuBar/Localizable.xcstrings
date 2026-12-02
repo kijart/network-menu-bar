@@ -12,6 +12,16 @@
         }
       }
     },
+    "Channel": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Canal"
+          }
+        }
+      }
+    },
     "Compact": {
       "localizations": {
         "es": {
@@ -122,6 +132,16 @@
         }
       }
     },
+    "Link": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enlace"
+          }
+        }
+      }
+    },
     "MIT License": {
       "localizations": {
         "es": {
@@ -222,12 +242,32 @@
         }
       }
     },
+    "Rate": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Velocidad"
+          }
+        }
+      }
+    },
     "Refresh": {
       "localizations": {
         "es": {
           "stringUnit": {
             "state": "translated",
             "value": "Actualizar"
+          }
+        }
+      }
+    },
+    "Server": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Servidor"
           }
         }
       }
@@ -252,12 +292,32 @@
         }
       }
     },
+    "Signal": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Señal"
+          }
+        }
+      }
+    },
     "Source code": {
       "localizations": {
         "es": {
           "stringUnit": {
             "state": "translated",
             "value": "Código fuente"
+          }
+        }
+      }
+    },
+    "Subnet": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Subred"
           }
         }
       }
@@ -338,6 +398,46 @@
           "stringUnit": {
             "state": "translated",
             "value": "Wi‑Fi"
+          }
+        }
+      }
+    },
+    "full duplex": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "dúplex completo"
+          }
+        }
+      }
+    },
+    "half duplex": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "semidúplex"
+          }
+        }
+      }
+    },
+    "noise %@": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ruido %@"
+          }
+        }
+      }
+    },
+    "private": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "privada"
           }
         }
       }

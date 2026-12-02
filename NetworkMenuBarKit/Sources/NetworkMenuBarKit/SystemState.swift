@@ -23,11 +23,14 @@ public struct VPNService: Sendable, Equatable {
     public let providerBundleID: String?
     /// The tunnel interface (e.g. `utun4`) while connected, otherwise `nil`.
     public let bsdName: String?
+    /// The `Setup:` service ID, which differs from the one its `State:` keys use.
+    public let serviceID: String?
 
-    public init(name: String, providerBundleID: String?, bsdName: String?) {
+    public init(name: String, providerBundleID: String?, bsdName: String?, serviceID: String? = nil) {
         self.name = name
         self.providerBundleID = providerBundleID
         self.bsdName = bsdName
+        self.serviceID = serviceID
     }
 }
 

@@ -6,12 +6,21 @@ struct MenuContentView: View {
     @AppStorage(SettingsKey.menuLayout) private var layout: MenuLayout = .compact
     @Environment(\.openSettings) private var openSettings
     @State private var publicIPCopied = false
+    @State private var isExtended = false
+    @State private var opening = 0
+    @State private var details: [String: InterfaceDetails] = [:]
 
     var body: some View {
         ClampedWidth(range: 280...400) {
             content
         }
-        .onAppear { monitor.reloadInterfaces() }
+        .onAppear {
+            isExtended = NSEvent.modifierFlags.contains(.option)
+            details = [:]
+            opening += 1
+            monitor.reloadInterfaces()
+        }
+        .task(id: opening) { await loadDetails() }
     }
 
     private var content: some View {
@@ -19,7 +28,15 @@ struct MenuContentView: View {
             publicIPHeader
             Divider().padding(.vertical, 4)
             ForEach(monitor.interfaces) { interface in
-                InterfaceRow(interface: interface, title: interface.title(among: monitor.interfaces), layout: layout)
+                InterfaceRow(
+                    interface: interface,
+                    title: interface.title(among: monitor.interfaces),
+                    layout: layout,
+                    showsDetail: isExtended
+                )
+                if isExtended, let detail = details[interface.bsdName] {
+                    InterfaceDetailsView(details: detail, isActive: interface.isActive)
+                }
             }
             Divider().padding(.vertical, 4)
             footer
@@ -73,6 +90,12 @@ struct MenuContentView: View {
             Spacer()
             Text(shortcut).foregroundStyle(.secondary)
         }
+    }
+
+    private func loadDetails() async {
+        guard isExtended else { return }
+        let names = monitor.interfaces.map(\.bsdName)
+        details = await Task.detached { InterfaceDetailsReader().read(bsdNames: names) }.value
     }
 
     private var isLoading: Bool {

@@ -4,13 +4,14 @@ import SystemConfiguration
 
 if CommandLine.arguments.contains("--help") {
     print("""
-    Usage: nmb-dump [--raw] [--watch]
+    Usage: nmb-dump [--details] [--raw] [--watch]
 
     Prints the raw system state, the menu rows, the connection summary and the public IP.
 
-      --raw    Also print the State:/Network keys of the dynamic store, to identify VPN clients
-               that don't register a service (Tunnelblick, AWS VPN Client).
-      --watch  Then run the live NetworkMonitor and print every change until Ctrl-C.
+      --details  Also print the extended view's details for every row (MAC, router, DNS, link, Wi‑Fi, VPN server).
+      --raw      Also print the State:/Network keys of the dynamic store, to identify VPN clients
+                 that don't register a service (Tunnelblick, AWS VPN Client).
+      --watch    Then run the live NetworkMonitor and print every change until Ctrl-C.
     """)
     exit(0)
 }
@@ -25,6 +26,13 @@ for row in classify(state) {
 }
 
 let rows = classify(state)
+if CommandLine.arguments.contains("--details") {
+    print("\n--- Details ---")
+    let details = InterfaceDetailsReader().read(bsdNames: rows.map(\.bsdName))
+    for row in rows {
+        print(row.bsdName, details[row.bsdName].map { "\($0)" } ?? "—", separator: "\t")
+    }
+}
 print("\n--- Summary ---")
 print("connection:", connectionKind(interfaces: rows, primaryInterface: state.primaryInterface))
 print("active:", activeInterface(interfaces: rows, primaryInterface: state.primaryInterface)?.bsdName ?? "—")

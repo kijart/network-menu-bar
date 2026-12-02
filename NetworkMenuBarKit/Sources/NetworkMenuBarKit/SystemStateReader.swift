@@ -106,7 +106,8 @@ public struct SystemStateReader: SystemStateReading {
             return VPNService(
                 name: setup?["UserDefinedName"] as? String ?? serviceID,
                 providerBundleID: interface["SubType"] as? String,
-                bsdName: connectedInterface(serviceID: serviceID)
+                bsdName: connectedInterface(serviceID: serviceID),
+                serviceID: serviceID
             )
         }
         .sorted { $0.name < $1.name }
