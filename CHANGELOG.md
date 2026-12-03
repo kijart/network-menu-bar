@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.5.2](https://github.com/kijart/network-menu-bar/compare/0.5.1...0.5.2) (2026-12-03)
+
+
+### Bug Fixes
+
+* build releases with Xcode 27.2 so the menu shrinks after an Option-click ([30c7ccf](https://github.com/kijart/network-menu-bar/commit/30c7ccffb65e60da3eb857404a82ccce03d341a6))
+
 ## [0.5.1](https://github.com/kijart/network-menu-bar/compare/0.5.0...0.5.1) (2026-12-02)
 
 
