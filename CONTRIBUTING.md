@@ -6,7 +6,7 @@ Security problems are not reported in issues: see [SECURITY.md](SECURITY.md).
 
 ## Running the app locally
 
-Requires Xcode 16 or later and [XcodeGen](https://github.com/yonaskolb/XcodeGen) (`brew install xcodegen`). The Xcode project is generated from `project.yml` and is not in the repository.
+Requires Xcode 27 or later and [XcodeGen](https://github.com/yonaskolb/XcodeGen) (`brew install xcodegen`). The Xcode project is generated from `project.yml` and is not in the repository.
 
 ```sh
 make run        # generate the project, build and launch

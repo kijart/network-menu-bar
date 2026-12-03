@@ -71,7 +71,7 @@ The cask lives in [kijart/homebrew-tap](https://github.com/kijart/homebrew-tap) 
 
 ### Build from source
 
-Requires Xcode 16 or later and [XcodeGen](https://github.com/yonaskolb/XcodeGen).
+Requires Xcode 27 or later and [XcodeGen](https://github.com/yonaskolb/XcodeGen).
 
 ```sh
 brew install xcodegen
